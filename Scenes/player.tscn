@@ -4,6 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://buqhis4uuuwur" path="res://Assets/player.png" id="2_6t5aa"]
 [ext_resource type="PackedScene" uid="uid://djr0836ascpkb" path="res://Scenes/health_component.tscn" id="2_cvnsp"]
 [ext_resource type="Script" uid="uid://bc640jh6ui53w" path="res://Scripts/explosion_attack_box.gd" id="4_vgqql"]
+[ext_resource type="Texture2D" uid="uid://b148n26277ije" path="res://Assets/pizzaBox.png" id="5_fkybt"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_dfkqw"]
 radius = 7.0
@@ -12,9 +13,6 @@ radius = 7.0
 radius = 7.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dfkqw"]
-size = Vector2(32, 32)
-
-[sub_resource type="PlaceholderTexture2D" id="PlaceholderTexture2D_dfkqw"]
 size = Vector2(32, 32)
 
 [node name="Player" type="CharacterBody2D" unique_id=127932407]
@@ -59,7 +57,7 @@ shape = SubResource("RectangleShape2D_dfkqw")
 
 [node name="Sprite2D" type="Sprite2D" parent="MeleeAttackbox" unique_id=393798234]
 visible = false
-texture = SubResource("PlaceholderTexture2D_dfkqw")
+texture = ExtResource("5_fkybt")
 
 [connection signal="damage_taken" from="HealthComponent" to="." method="_on_damage_taken"]
 [connection signal="area_entered" from="Hitbox" to="." method="_on_hitbox_area_entered"]
