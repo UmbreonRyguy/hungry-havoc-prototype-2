@@ -81,8 +81,8 @@ grow_vertical = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("4_twnyg")
 theme_override_font_sizes/font_size = 8
-text = "Survive against waves of 
-angry customers
+text = "Feed waves of angry customers
+ to satisfy their hunger
 
 WASD = Move Space = Shoot"
 horizontal_alignment = 1
