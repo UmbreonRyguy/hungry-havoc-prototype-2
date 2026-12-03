@@ -1,0 +1,63 @@
+[gd_scene format=3 uid="uid://bkxt84lhmncuj"]
+
+[ext_resource type="Script" path="res://Scenes/highscore.gd" id="1_7xjlr"]
+[ext_resource type="FontFile" uid="uid://cghfr65lwu3hj" path="res://Assets/Fonts/PressStart2P-Regular.ttf" id="1_521p5"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_521p5"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7xjlr"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cun3r"]
+
+[node name="highscore" type="Control" unique_id=2055981418]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_7xjlr")
+
+[node name="ColorBG" type="ColorRect" parent="." unique_id=1600710057]
+layout_mode = 0
+offset_right = 256.0
+offset_bottom = 224.0
+color = Color(1, 0.76862746, 0, 1)
+
+[node name="HighScoreText" type="Label" parent="." unique_id=1573487899]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = 0.05859375
+anchor_top = 0.4330357
+anchor_right = 0.96484375
+anchor_bottom = 0.6160714
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_521p5")
+theme_override_font_sizes/font_size = 8
+text = "Highscore: "
+horizontal_alignment = 1
+metadata/_edit_use_anchors_ = true
+
+[node name="Button" type="Button" parent="." unique_id=1109643125]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -34.0
+offset_top = 23.0
+offset_right = 32.0
+offset_bottom = 51.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_fonts/font = ExtResource("1_521p5")
+theme_override_font_sizes/font_size = 8
+theme_override_styles/normal = SubResource("StyleBoxFlat_521p5")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_7xjlr")
+theme_override_styles/hover = SubResource("StyleBoxFlat_cun3r")
+text = "Restart"
+
+[connection signal="pressed" from="Button" to="." method="_on_restart_pressed"]
