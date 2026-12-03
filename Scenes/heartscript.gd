@@ -1,7 +1,10 @@
 extends Sprite2D
 
+@export var textures: Array[Texture2D] = []
 #Tween to play when heart spawns in
 func _ready() -> void:
+	#Pick Random Line
+	texture = textures.pick_random()
 	#Set Scale Small
 	scale = Vector2(0.5, 0.55)
 	#Tweens Play in Unison

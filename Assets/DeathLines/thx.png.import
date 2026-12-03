@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://c5jsi8pqos00s"
-path="res://.godot/imported/yum.png-d9346d5f89464e701df01f712d37a683.ctex"
+uid="uid://dxlsx0c50mprf"
+path="res://.godot/imported/thx.png-0692607dcc550dc15e209f80c5815cb2.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://Assets/yum.png"
-dest_files=["res://.godot/imported/yum.png-d9346d5f89464e701df01f712d37a683.ctex"]
+source_file="res://Assets/DeathLines/thx.png"
+dest_files=["res://.godot/imported/thx.png-0692607dcc550dc15e209f80c5815cb2.ctex"]
 
 [params]
 
