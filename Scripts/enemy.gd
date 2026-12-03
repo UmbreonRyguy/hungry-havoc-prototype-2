@@ -4,6 +4,7 @@ extends CharacterBody2D
 @onready var player: Player = get_tree().get_first_node_in_group("player")
 @onready var sprite: Sprite2D = $Sprite2D
 
+@export var death_heart: PackedScene = preload("res://Scenes/enemy_death_heart.tscn")
 
 @export var speed: float = 20
 @export var knockback_strength: float = 120
@@ -66,4 +67,7 @@ func _on_damage_taken(_damage: int, health: int, area: Area2D) -> void:
 
 
 func kill() -> void:
+	var heart := death_heart.instantiate()
+	get_parent().add_child(heart)
+	heart.global_position = global_position
 	queue_free()
