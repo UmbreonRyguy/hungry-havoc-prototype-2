@@ -13,7 +13,7 @@ radius = 7.0
 radius = 7.0
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_dfkqw"]
-size = Vector2(32, 32)
+size = Vector2(64, 64)
 
 [node name="Player" type="CharacterBody2D" unique_id=127932407]
 collision_layer = 2
@@ -45,7 +45,7 @@ collision_mask = 12
 shape = SubResource("CircleShape2D_17rro")
 
 [node name="MeleeAttackbox" type="Area2D" parent="." unique_id=281554606]
-position = Vector2(17, 0)
+position = Vector2(41, 0)
 collision_layer = 2
 collision_mask = 4
 monitorable = false
@@ -57,6 +57,8 @@ shape = SubResource("RectangleShape2D_dfkqw")
 
 [node name="Sprite2D" type="Sprite2D" parent="MeleeAttackbox" unique_id=393798234]
 visible = false
+rotation = -4.712389
+scale = Vector2(1.75, 1.75)
 texture = ExtResource("5_fkybt")
 
 [connection signal="damage_taken" from="HealthComponent" to="." method="_on_damage_taken"]
