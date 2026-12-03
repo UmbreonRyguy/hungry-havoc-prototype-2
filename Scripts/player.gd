@@ -14,6 +14,10 @@ signal crate_collected(total: int)
 @export var speed: float = 80
 @export var win_text: RichTextLabel;
 
+@export_group("Dash Dodge")
+@export var dash_distance = 100.0
+@export var invincibility_duration = 0.4 # in seconds
+
 @export_group("Attack Speeds")
 ## Attacks per second
 @export var melee_attack_speed: float = 1.5
@@ -114,6 +118,17 @@ func movement_input() -> void:
 	# Set velocity
 	velocity = input_vector * speed
 
+# Can double down as a dash or dodge mechanic
+func dash() -> void:
+	var facing: Vector2 = Vector2.RIGHT.rotated(global_rotation)
+	move_and_collide(facing * dash_distance)
+	#dash_sound.play()
+
+func invincibility() -> void:
+	set_collision_mask_value(3, false)
+	await get_tree().create_timer(invincibility_duration).timeout
+	set_collision_mask_value(3, true)
+
 
 func rotate_with_movement() -> void:
 	look_at(position + input_vector* 100)
@@ -150,7 +165,7 @@ func _on_damage_taken(_damage: int, health: int, area: Area2D) -> void:
 		kill()
 
 func kill() -> void:
-	get_tree().call_deferred("change_scene_to_file", "res://Scenes/title_screen.tscn")
+	get_tree().call_deferred("change_scene_to_file", "res://Scenes/highscore.tscn")
 
 func _on_hitbox_area_entered(area: Area2D) -> void:
 	if area.is_in_group("crate"):
