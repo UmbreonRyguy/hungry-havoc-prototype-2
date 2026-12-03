@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://b54y7supycnmo" path="res://Scripts/bomb.gd" id="1_j27un"]
 [ext_resource type="Texture2D" uid="uid://beppgt78alvof" path="res://Assets/BaguetteBomb-Sheet-Sheet.png" id="2_ail0f"]
 [ext_resource type="Script" uid="uid://bc640jh6ui53w" path="res://Scripts/explosion_attack_box.gd" id="2_j27un"]
+[ext_resource type="Texture2D" uid="uid://b7v233b1wd8w6" path="res://Assets/AOE.png" id="4_chqf7"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_dfkqw"]
 radius = 8.0
@@ -24,10 +25,22 @@ tracks/0/keys = {
 "update": 1,
 "values": [Vector2i(0, 0)]
 }
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AOESprite:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
 
 [sub_resource type="Animation" id="Animation_chqf7"]
 resource_name = "blink"
-length = 1.2
+length = 1.3
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -39,6 +52,18 @@ tracks/0/keys = {
 "transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1),
 "update": 1,
 "values": [Vector2i(0, 0), Vector2i(1, 0), Vector2i(0, 0), Vector2i(1, 0), Vector2i(0, 0), Vector2i(1, 0), Vector2i(0, 0), Vector2i(1, 0), Vector2i(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("AOESprite:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 1.1976533),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
 }
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_8h46w"]
@@ -78,3 +103,11 @@ shape = SubResource("CircleShape2D_17rro")
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1277221780]
 libraries/ = SubResource("AnimationLibrary_8h46w")
 autoplay = &"blink"
+
+[node name="AOESprite" type="Sprite2D" parent="." unique_id=751816670]
+visible = false
+modulate = Color(0.55, 0.55, 0.55, 0.7411765)
+scale = Vector2(0.78125, 0.78125)
+texture = ExtResource("4_chqf7")
+
+[connection signal="animation_finished" from="AnimationPlayer" to="." method="_on_animation_player_animation_finished"]
