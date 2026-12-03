@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bkxt84lhmncuj"]
 
-[ext_resource type="Script" path="res://Scenes/highscore.gd" id="1_7xjlr"]
+[ext_resource type="Script" uid="uid://btpk1n3ya4p4g" path="res://Scenes/highscore.gd" id="1_7xjlr"]
 [ext_resource type="FontFile" uid="uid://cghfr65lwu3hj" path="res://Assets/Fonts/PressStart2P-Regular.ttf" id="1_521p5"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_521p5"]
@@ -27,16 +27,16 @@ color = Color(1, 0.76862746, 0, 1)
 [node name="HighScoreText" type="Label" parent="." unique_id=1573487899]
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.05859375
-anchor_top = 0.4330357
-anchor_right = 0.96484375
-anchor_bottom = 0.6160714
+anchor_left = 0.046875
+anchor_top = 0.42857143
+anchor_right = 0.953125
+anchor_bottom = 0.61160713
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("1_521p5")
 theme_override_font_sizes/font_size = 8
-text = "Highscore: "
+text = "Score: "
 horizontal_alignment = 1
 metadata/_edit_use_anchors_ = true
 
@@ -58,6 +58,25 @@ theme_override_font_sizes/font_size = 8
 theme_override_styles/normal = SubResource("StyleBoxFlat_521p5")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_7xjlr")
 theme_override_styles/hover = SubResource("StyleBoxFlat_cun3r")
-text = "Restart"
+text = "Menu"
+
+[node name="GameOverText" type="Label" parent="." unique_id=181799307]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -38.0
+offset_top = -36.0
+offset_right = 34.0
+offset_bottom = -28.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("1_521p5")
+theme_override_font_sizes/font_size = 8
+text = "GAME OVER"
+horizontal_alignment = 1
 
 [connection signal="pressed" from="Button" to="." method="_on_restart_pressed"]

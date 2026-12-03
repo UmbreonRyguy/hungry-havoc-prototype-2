@@ -5,7 +5,7 @@ extends Control
 func _ready() -> void:
 		
 	print(Global.score)
-	highscore_text.text = "Highscore: " + str(Global.score)
+	highscore_text.text = "Score: " + str(Global.score)
 
 func _on_restart_pressed() -> void:
 	# Intialize Score
