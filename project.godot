@@ -15,11 +15,14 @@ run/main_scene="uid://cwv4r5tyrq3mw"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 config/icon="res://icon.svg"
 
+[autoload]
+
+Global="*uid://cin28ogsprp6b"
+
 [display]
 
 window/size/viewport_width=256
 window/size/viewport_height=224
-window/size/mode=2
 window/stretch/mode="viewport"
 window/stretch/scale_mode="integer"
 

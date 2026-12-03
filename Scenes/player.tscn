@@ -3,7 +3,8 @@
 [ext_resource type="Script" uid="uid://ckfi7rmflf3la" path="res://Scripts/player.gd" id="1_cvnsp"]
 [ext_resource type="Texture2D" uid="uid://buqhis4uuuwur" path="res://Assets/player.png" id="2_6t5aa"]
 [ext_resource type="PackedScene" uid="uid://djr0836ascpkb" path="res://Scenes/health_component.tscn" id="2_cvnsp"]
-[ext_resource type="AudioStream" uid="uid://bje2w8hi3ry1k" path="res://Assets/Sounds/woosh.mp3" id="4_vgqql"]
+[ext_resource type="Script" uid="uid://bc640jh6ui53w" path="res://Scripts/explosion_attack_box.gd" id="4_vgqql"]
+[ext_resource type="Texture2D" uid="uid://b148n26277ije" path="res://Assets/pizzaBox.png" id="5_fkybt"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_dfkqw"]
 radius = 7.0
@@ -11,12 +12,15 @@ radius = 7.0
 [sub_resource type="CircleShape2D" id="CircleShape2D_17rro"]
 radius = 7.0
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_dfkqw"]
+size = Vector2(32, 32)
+
 [node name="Player" type="CharacterBody2D" unique_id=127932407]
 collision_layer = 2
 collision_mask = 7
 motion_mode = 1
 script = ExtResource("1_cvnsp")
-dash_distance = 40.0
+melee_attack_speed = 3.0
 
 [node name="BulletSpawnPoint" type="Node2D" parent="." unique_id=963326927]
 position = Vector2(12, 0)
@@ -40,8 +44,20 @@ collision_mask = 12
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=408714271]
 shape = SubResource("CircleShape2D_17rro")
 
-[node name="DashSound" type="AudioStreamPlayer2D" parent="." unique_id=2131006703]
-stream = ExtResource("4_vgqql")
+[node name="MeleeAttackbox" type="Area2D" parent="." unique_id=281554606]
+position = Vector2(17, 0)
+collision_layer = 2
+collision_mask = 4
+monitorable = false
+script = ExtResource("4_vgqql")
+metadata/_custom_type_script = "uid://bc640jh6ui53w"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="MeleeAttackbox" unique_id=1877457745]
+shape = SubResource("RectangleShape2D_dfkqw")
+
+[node name="Sprite2D" type="Sprite2D" parent="MeleeAttackbox" unique_id=393798234]
+visible = false
+texture = ExtResource("5_fkybt")
 
 [connection signal="damage_taken" from="HealthComponent" to="." method="_on_damage_taken"]
 [connection signal="area_entered" from="Hitbox" to="." method="_on_hitbox_area_entered"]

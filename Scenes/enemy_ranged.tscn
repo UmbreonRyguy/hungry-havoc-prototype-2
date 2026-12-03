@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://8f713qawq7sg"]
 
 [ext_resource type="Script" uid="uid://c6kcxxyegqkq" path="res://Scripts/enemy_ranged.gd" id="1_t233f"]
-[ext_resource type="Texture2D" uid="uid://oh5xlwg25hpf" path="res://Assets/enemy_ranged.png" id="2_kowwf"]
+[ext_resource type="Texture2D" uid="uid://bgh11a2eydu0q" path="res://Assets/rangedEnemyOne-export.png" id="2_kowwf"]
 [ext_resource type="PackedScene" uid="uid://djr0836ascpkb" path="res://Scenes/health_component.tscn" id="2_t233f"]
 [ext_resource type="Script" uid="uid://4wlvoh7b2ibl" path="res://Scripts/attackbox.gd" id="3_kowwf"]
 
@@ -15,7 +15,7 @@ radius = 13.0
 [node name="EnemyRanged" type="CharacterBody2D" unique_id=1042307464]
 z_index = 1
 collision_layer = 4
-collision_mask = 7
+collision_mask = 14
 motion_mode = 1
 script = ExtResource("1_t233f")
 
@@ -26,8 +26,8 @@ position = Vector2(12, 0)
 shape = SubResource("CircleShape2D_dfkqw")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1004093366]
-position = Vector2(4.7683716e-07, -2.3841858e-07)
-scale = Vector2(1.28125, 1.3125)
+position = Vector2(-7.1525574e-07, 0)
+scale = Vector2(0.99999994, 0.9999999)
 texture = ExtResource("2_kowwf")
 
 [node name="HealthComponent" parent="." unique_id=1554534961 node_paths=PackedStringArray("hitbox") instance=ExtResource("2_t233f")]

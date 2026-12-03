@@ -1,17 +1,32 @@
 class_name Player
 extends CharacterBody2D
 
+enum CharacterClass {
+	MELEE,
+	RANGED,
+	BOMBER
+}
+
 signal crate_collected(total: int)
 
-@onready var dash_sound: AudioStreamPlayer2D = $DashSound
 
+@export var characterClass: CharacterClass = CharacterClass.RANGED
 @export var speed: float = 80
-## Bullets per second
-@export var firing_speed: float = 2.5
+@export var win_text: RichTextLabel;
+
+@export_group("Attack Speeds")
+## Attacks per second
+@export var melee_attack_speed: float = 1.5
+## Attacks per second
+@export var ranged_attack_speed: float = 2.5
+## Attacks per second
+@export var bomber_attack_speed: float = 1.5
+
+
+@export_group("Knockback Effect")
+## Controls the knockback when the player is hit
 @export var knockback_strength: float = 120
 @export var knockback_damping: float = 240
-
-@export var win_text: RichTextLabel;
 
 @export_group("Damage Effect")
 @export var damage_effect_length: float = 0.1
@@ -20,23 +35,25 @@ signal crate_collected(total: int)
 @onready var health_component: HealthComponent = $HealthComponent
 @onready var bullet_spawn_point: Node2D = $BulletSpawnPoint
 @onready var sprite: Sprite2D = $Sprite2D
-
-@export_group("Dash Dodge")
-@export var dash_distance = 100.0
-@export var invincibility_duration = 0.4 # in seconds
+@onready var melee_attackbox: ExplosionAttackbox = $MeleeAttackbox
+@onready var melee_sprite: Sprite2D = $MeleeAttackbox/Sprite2D
 
 
-var pizza_scene: PackedScene = preload("res://Scenes/pizza_projectile.tscn")
+const BAGUETTE_BOMB = preload("uid://djhou7dt63nte")
+const PIZZA_PROJECTILE = preload("uid://fjvaj5uw6ird")
 
 var input_vector: Vector2 = Vector2.ZERO
 var knockback_vector: Vector2 = Vector2.ZERO
-var firing_cooldown: float = 0
+var attack_cooldown: float = 0
 var cratesCollected = 0
+#var score = 0
 
 var hearts_list : Array[TextureRect]
 
 
 func _ready() -> void:
+	characterClass = Global.characterClass
+	
 	var hearts_parent = $"../HealthUI/HBoxContainer"
 	for child in hearts_parent.get_children():
 		hearts_list.append(child)
@@ -44,21 +61,41 @@ func _ready() -> void:
 
 
 func _process(delta: float) -> void:
-	firing_cooldown -= delta
-	
-	if firing_cooldown <= 0 && Input.is_action_pressed("Attack"):
-		attack()
-		# Reset cooldown
-		firing_cooldown = 1 / firing_speed
-		
-	if Input.is_action_just_pressed("Dash"):
-		print("DASHED")
-		dash()
+	_process_attack(delta)
 
-func attack() -> void:
-	var pizza: Area2D = pizza_scene.instantiate()
+
+func _process_attack(delta: float) -> void:
+	attack_cooldown -= delta
+	if attack_cooldown <= 0 && Input.is_action_pressed("Attack"):
+		# Attack and Reset cooldown
+		match characterClass:
+			CharacterClass.MELEE:
+				melee_attack()
+				attack_cooldown = 1 / melee_attack_speed
+			CharacterClass.RANGED:
+				ranged_attack()
+				attack_cooldown = 1 / ranged_attack_speed
+			CharacterClass.BOMBER:
+				bomber_attack()
+				attack_cooldown = 1 / bomber_attack_speed
+
+
+func melee_attack() -> void:
+	melee_attackbox.explode()
+	melee_sprite.visible = true
+	get_tree().create_timer(0.1).timeout.connect(func(): melee_sprite.visible = false)
+
+	
+func ranged_attack() -> void:
+	var pizza: Area2D = PIZZA_PROJECTILE.instantiate()
 	pizza.global_transform = bullet_spawn_point.global_transform
 	add_sibling(pizza)
+
+
+func bomber_attack() -> void:
+	var baguette: RigidBody2D = BAGUETTE_BOMB.instantiate()
+	baguette.global_transform = bullet_spawn_point.global_transform
+	add_sibling(baguette)
 
 
 func _physics_process(delta: float) -> void:
@@ -121,11 +158,10 @@ func _on_damage_taken(_damage: int, health: int, area: Area2D) -> void:
 	knockback_vector = Vector2.from_angle(angle) * -knockback_strength
 	
 	if health <= 0:
-		#kill()
-		get_tree().change_scene_to_file("res://Scenes/title_screen.tscn")
+		kill()
 
 func kill() -> void:
-	get_tree().paused = true
+	get_tree().call_deferred("change_scene_to_file", "res://Scenes/title_screen.tscn")
 
 func _on_hitbox_area_entered(area: Area2D) -> void:
 	if area.is_in_group("crate"):
