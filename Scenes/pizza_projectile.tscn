@@ -8,8 +8,10 @@
 [node name="PizzaProjectile" type="Area2D" unique_id=1358513238]
 z_index = 2
 collision_layer = 2
-collision_mask = 5
+collision_mask = 4
 script = ExtResource("1_f7f5i")
+bullet_speed = 200.0
+piercing = true
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=19352356]
 shape = SubResource("CircleShape2D_dfkqw")
