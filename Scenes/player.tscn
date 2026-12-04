@@ -20,7 +20,18 @@ collision_layer = 2
 collision_mask = 7
 motion_mode = 1
 script = ExtResource("1_cvnsp")
+characterClass = null
+speed = null
+damaged_invincibility_duration = null
+dash_distance = null
+invincibility_duration = null
 melee_attack_speed = 3.0
+ranged_attack_speed = null
+bomber_attack_speed = null
+knockback_strength = null
+knockback_damping = null
+damage_effect_length = null
+damage_effect_color = null
 
 [node name="BulletSpawnPoint" type="Node2D" parent="." unique_id=963326927]
 position = Vector2(12, 0)

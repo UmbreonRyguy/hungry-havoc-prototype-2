@@ -12,7 +12,8 @@ signal crate_collected(total: int)
 
 @export var characterClass: CharacterClass = CharacterClass.RANGED
 @export var speed: float = 80
-@export var win_text: RichTextLabel;
+@export var damaged_invincibility_duration: float = 1
+
 
 @export_group("Dash Dodge")
 @export var dash_distance = 100.0
@@ -25,7 +26,6 @@ signal crate_collected(total: int)
 @export var ranged_attack_speed: float = 2.5
 ## Attacks per second
 @export var bomber_attack_speed: float = 1.5
-
 
 @export_group("Knockback Effect")
 ## Controls the knockback when the player is hit
@@ -49,6 +49,7 @@ const PIZZA_PROJECTILE = preload("uid://fjvaj5uw6ird")
 var input_vector: Vector2 = Vector2.ZERO
 var knockback_vector: Vector2 = Vector2.ZERO
 var attack_cooldown: float = 0
+var invincibility_cooldown: float = 0
 var cratesCollected = 0
 #var score = 0
 
@@ -124,10 +125,13 @@ func dash() -> void:
 	move_and_collide(facing * dash_distance)
 	#dash_sound.play()
 
-func invincibility() -> void:
-	set_collision_mask_value(3, false)
-	await get_tree().create_timer(invincibility_duration).timeout
-	set_collision_mask_value(3, true)
+func invincibility(duration: float = invincibility_duration) -> void:
+	#set_collision_mask_value(3, false)
+	#await get_tree().create_timer(duration).timeout
+	#set_collision_mask_value(3, true)
+	health_component.invincible = true
+	await get_tree().create_timer(duration).timeout
+	health_component.invincible = false
 
 
 func rotate_with_movement() -> void:
@@ -148,6 +152,7 @@ func apply_knockback(delta: float) -> void:
 func _on_damage_taken(_damage: int, health: int, area: Area2D) -> void:
 	print("PLAYER: ", health)
 	
+	invincibility(damaged_invincibility_duration)
 	
 	# Update Heart Display
 	for i in range(hearts_list.size()):
@@ -173,12 +178,5 @@ func _on_hitbox_area_entered(area: Area2D) -> void:
 		cratesCollected += 1
 		print(cratesCollected)
 		crate_collected.emit(cratesCollected)
-	if area.is_in_group("door"):
-		if (cratesCollected >= 5):
-			print("Escaped!")
-			win_text.visible = true
-			get_tree().paused = true
-		else:
-			print("Find the other crates first!")
 			
 			
