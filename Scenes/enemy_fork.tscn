@@ -12,7 +12,7 @@ collision_mask = 11
 script = ExtResource("1_036ia")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=19352356]
-scale = Vector2(1.17, 0.385)
+scale = Vector2(1.17, 0.2)
 shape = SubResource("CircleShape2D_dfkqw")
 
 [node name="Sprite2D" type="Sprite2D" parent="." unique_id=1017319859]

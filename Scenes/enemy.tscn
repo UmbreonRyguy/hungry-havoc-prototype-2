@@ -6,11 +6,12 @@
 [ext_resource type="PackedScene" uid="uid://djr0836ascpkb" path="res://Scenes/health_component.tscn" id="2_afpow"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_dfkqw"]
+radius = 8.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_17rro"]
+radius = 8.0
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_71h6k"]
-radius = 13.0
 
 [node name="Enemy" type="CharacterBody2D" unique_id=1042307464]
 z_index = 1
