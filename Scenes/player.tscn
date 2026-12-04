@@ -44,12 +44,14 @@ collision_mask = 12
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Hitbox" unique_id=408714271]
 shape = SubResource("CircleShape2D_17rro")
 
-[node name="MeleeAttackbox" type="Area2D" parent="." unique_id=281554606]
+[node name="MeleeAttackbox" type="Area2D" parent="." unique_id=281554606 node_paths=PackedStringArray("knockback_center")]
 position = Vector2(41, 0)
 collision_layer = 2
 collision_mask = 4
 monitorable = false
 script = ExtResource("4_vgqql")
+knockback_center = NodePath("KnockbackCenter")
+knockback_modifier = 1.5
 metadata/_custom_type_script = "uid://bc640jh6ui53w"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="MeleeAttackbox" unique_id=1877457745]
@@ -60,6 +62,9 @@ visible = false
 rotation = -4.712389
 scale = Vector2(1.75, 1.75)
 texture = ExtResource("5_fkybt")
+
+[node name="KnockbackCenter" type="Node2D" parent="MeleeAttackbox" unique_id=1517861782]
+position = Vector2(-41, 0)
 
 [connection signal="damage_taken" from="HealthComponent" to="." method="_on_damage_taken"]
 [connection signal="area_entered" from="Hitbox" to="." method="_on_hitbox_area_entered"]

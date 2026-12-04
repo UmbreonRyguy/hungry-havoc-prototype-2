@@ -55,15 +55,22 @@ func _on_damage_taken(_damage: int, health: int, area: Area2D) -> void:
 	var timer: SceneTreeTimer = get_tree().create_timer(damage_effect_length)
 	timer.timeout.connect(func(): sprite.modulate = Color.WHITE)
 	
-	# Trigger knockback using collision angle
-	var angle: float = global_position.angle_to_point(area.global_position)
-	knockback_vector = Vector2.from_angle(angle) * -knockback_strength
+	if area is ExplosionAttackbox:
+		knockback(area.knockback_center.global_position, area.knockback_modifier)
+	else:
+		knockback(area.global_position)
 	
 	Global.add_score(score_per_hit)
 	
 	if health <= 0:
 		Global.add_score(score_on_kill)
 		kill()
+
+
+func knockback(source: Vector2, modifier: float = 1):
+	# Trigger knockback using collision angle
+	var angle: float = global_position.angle_to_point(source)
+	knockback_vector = Vector2.from_angle(angle) * -knockback_strength * modifier
 
 
 func kill() -> void:
